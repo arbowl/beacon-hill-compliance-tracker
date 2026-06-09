@@ -111,7 +111,7 @@ def _make_session(timeout: int, max_retries: int) -> requests.Session:
 
 def _wrap_timeout(fn, timeout: int):
     def _inner(method, url, **kwargs):
-        if "timeout" not in kwargs:
+        if not kwargs.get("timeout"):
             kwargs["timeout"] = timeout
         return fn(method, url, **kwargs)
 
@@ -123,7 +123,7 @@ def _safe_json(resp: requests.Response) -> dict[str, Any]:
         return {"ok": resp.ok, "status": resp.status_code, "body": resp.json()}
     except Exception as e:  # pylint: disable=broad-exception-caught
         print(e)
-        return {"ok": resp.ok, "status": resp.status_code, "text": resp.text[:2000]}
+        return {"ok": resp.ok, "status": resp.status_code, "text": (resp.text or "")[:2000]}
 
 
 def _chunked(seq: list[Any], size: int) -> list[list[Any]]:
@@ -264,6 +264,17 @@ class IngestClient:
         # If payload is a list (old format), wrap it in the new structure
         if isinstance(payload, list):
             payload = {"bills": payload}
+        # Deduplicate bills by bill_id, keeping first occurrence
+        if isinstance(payload.get("bills"), list):
+            seen: set[str] = set()
+            deduped: list[dict[str, Any]] = []
+            for b in payload["bills"]:
+                if (bid := b.get("bill_id")) not in seen:
+                    seen.add(bid)
+                    deduped.append(b)
+            if len(deduped) != len(payload["bills"]):
+                print(f"Deduped {len(payload['bills'])} → {len(deduped)} bills for {committee_id}")
+            payload = {**payload, "bills": deduped}
         # Add committee_id and run_id to the payload
         body = {"committee_id": committee_id, "run_id": run_id, **payload}
         # If batch_size is specified and payload has "bills", batch the bills
