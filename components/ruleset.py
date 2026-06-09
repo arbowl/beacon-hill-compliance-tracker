@@ -368,7 +368,7 @@ class ReportedOutRequirementRule(ComplianceRule):
                 effective_deadline = min(status.extension_until, deadline_90)
                 effective_deadline = max(effective_deadline, deadline_60)
             else:
-                effective_deadline = max(status.extension_until, deadline_60)
+                effective_deadline = deadline_60
         if status.reported_date and status.reported_date <= effective_deadline:
             return RuleResult(
                 passed=Status.COMPLIANT,

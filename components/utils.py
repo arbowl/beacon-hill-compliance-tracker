@@ -135,7 +135,7 @@ def compute_deadlines(
         effective = min(extension_until, d90)
         effective = max(effective, d60)
     else:
-        effective = max(extension_until, d60)
+        effective = d60
     return d60, d90, effective
 
 
