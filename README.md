@@ -1,4 +1,4 @@
-### Notice: This project has been Deprecated!
+### Notice: This project has been deprecated!
 
 After a year of nightly scans, it was time for an upgrade. The new Tracker can be found at https://github.com/arbowl/beacon-hill-compliance-tracker-v2
 
