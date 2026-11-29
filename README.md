@@ -1,7 +1,12 @@
+### Notice: This project has been Deprecated!
+
+After a year of nightly scans, it was time for an upgrade. The new Tracker can be found at https://github.com/arbowl/beacon-hill-compliance-tracker-v2
+
+This algorithm ran faithfully from November 2025 to November 2026, but I learned a lot along the way, and remade it from the ground up as a multi-stage process with better record-keeping and provenance.
+
+# Beacon Hill Compliance Tracker
+
 ![Tests](https://github.com/arbowl/beacon-hill-compliance-tracker/actions/workflows/tests.yml/badge.svg)
-
-
-Beacon Hill Compliance Tracker
 
 A Python tool for tracking compliance of Massachusetts legislative committees with their reporting deadlines. Designed to be simple, maintainable, and accessible for students or hobbyists to extend.
 
